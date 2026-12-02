@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Studio — Interactive Machine Learning Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-icon" aria-hidden="true">◈</span>
+        <span class="brand-text">ML<span class="accent">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#types">Types of ML</a>
+        <a href="#labs">Algorithm Labs</a>
+        <a href="#compare">Comparison</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <span class="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">Interactive Machine Learning Capstone</div>
+          <h1>Understand Machine Learning by <span class="gradient-text">Seeing It Work</span></h1>
+          <p class="hero-subtitle">
+            Explore the core paradigms of Machine Learning and experiment directly with
+            <strong>K-Means Clustering</strong>, <strong>K-NN Classification</strong>,
+            <strong>Linear Regression</strong>, and <strong>Logistic Regression</strong> in live,
+            step-by-step interactive canvases.
+          </p>
+          <div class="hero-cta">
+            <a href="#labs" class="btn btn-primary">Launch Algorithm Labs</a>
+            <a href="#types" class="btn btn-secondary">Explore ML Paradigms</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-val">3</span>
+              <span class="stat-label">ML Paradigms</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">4</span>
+              <span class="stat-label">Live Simulations</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">100%</span>
+              <span class="stat-label">Client-Side Math</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mini-card card-sup">
+            <span class="dot dot-blue"></span>
+            <div>
+              <strong>Supervised</strong>
+              <small>Labeled data → Predictions</small>
+            </div>
+          </div>
+          <div class="mini-card card-unsup">
+            <span class="dot dot-purple"></span>
+            <div>
+              <strong>Unsupervised</strong>
+              <small>Unlabeled data → Structure</small>
+            </div>
+          </div>
+          <div class="mini-card card-rl">
+            <span class="dot dot-emerald"></span>
+            <div>
+              <strong>Reinforcement</strong>
+              <small>Actions + Rewards → Policy</small>
+            </div>
+          </div>
+          <div class="hero-formula">
+            <code>ŷ = σ(w · x + b)</code>
+            <code>J(θ) = ½m Σ(h(x) − y)²</code>
+            <code>argmin Σ ||xᵢ − μₖ||²</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Types of Machine Learning Section -->
+    <section id="types" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 / Foundations</span>
+          <h2>Types of Machine Learning</h2>
+          <p>Machine learning algorithms are broadly categorized by how they learn from data and what feedback they receive.</p>
+        </div>
+
+        <div class="paradigm-grid">
+          <!-- Supervised Learning -->
+          <article class="paradigm-card" data-paradigm="supervised">
+            <div class="paradigm-header">
+              <span class="paradigm-badge badge-blue">Labeled Data</span>
+              <h3>Supervised Learning</h3>
+            </div>
+            <p class="paradigm-desc">
+              The model learns a mapping from input features <code>X</code> to known target labels <code>y</code> using historical examples.
+            </p>
+            <div class="paradigm-flow">
+              <span>Input (X) + Label (y)</span>
+              <span class="arrow">→</span>
+              <span>Train Model</span>
+              <span class="arrow">→</span>
+              <span>Predict ŷ</span>
+            </div>
+            <ul class="paradigm-list">
+              <li><strong>Regression:</strong> Predict continuous numbers (e.g., house prices, temperature). <em>Algorithm: Linear Regression</em></li>
+              <li><strong>Classification:</strong> Predict discrete categories (e.g., spam vs. ham, tumor benign vs. malignant). <em>Algorithms: K-NN, Logistic Regression</em></li>
+            </ul>
+          </article>
+
+          <!-- Unsupervised Learning -->
+          <article class="paradigm-card" data-paradigm="unsupervised">
+            <div class="paradigm-header">
+              <span class="paradigm-badge badge-purple">Unlabeled Data</span>
+              <h3>Unsupervised Learning</h3>
+            </div>
+            <p class="paradigm-desc">
+              The model discovers hidden patterns, groupings, or compressed representations in data without any target labels.
+            </p>
+            <div class="paradigm-flow">
+              <span>Raw Input (X)</span>
+              <span class="arrow">→</span>
+              <span>Find Structure</span>
+              <span class="arrow">→</span>
+              <span>Clusters / Features</span>
+            </div>
+            <ul class="paradigm-list">
+              <li><strong>Clustering:</strong> Group similar items together (e.g., customer segmentation, image compression). <em>Algorithm: K-Means</em></li>
+              <li><strong>Dimensionality Reduction:</strong> Compress high-dimensional data while preserving structure (e.g., PCA, t-SNE).</li>
+            </ul>
+          </article>
+
+          <!-- Reinforcement Learning -->
+          <article class="paradigm-card" data-paradigm="reinforcement">
+            <div class="paradigm-header">
+              <span class="paradigm-badge badge-emerald">Reward Signal</span>
+              <h3>Reinforcement Learning</h3>
+            </div>
+            <p class="paradigm-desc">
+              An agent interacts with an environment, taking actions and receiving rewards or penalties to learn an optimal policy.
+            </p>
+            <div class="paradigm-flow">
+              <span>State (s)</span>
+              <span class="arrow">→</span>
+              <span>Action (a)</span>
+              <span class="arrow">→</span>
+              <span>Reward (r)</span>
+            </div>
+            <ul class="paradigm-list">
+              <li><strong>Trial &amp; Error:</strong> Balances exploration of new actions vs. exploitation of known high-reward strategies.</li>
+              <li><strong>Applications:</strong> Game AI (AlphaGo), robotics control, autonomous navigation, and recommendation tuning.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Paradigm Matcher -->
+        <div class="quiz-box">
+          <div class="quiz-header">
+            <div>
+              <h3>Quick Check: Identify the ML Paradigm</h3>
+              <p>Test your intuition on real-world problems.</p>
+            </div>
+            <span id="quiz-score" class="quiz-score">Score: 0 / 0</span>
+          </div>
+          <div id="quiz-container" class="quiz-content">
+            <p id="quiz-question" class="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Algorithm Labs Section -->
+    <section id="labs" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 / Interactive Labs</span>
+          <h2>How the Algorithms Work</h2>
+          <p>Select an algorithm below, add or generate data points, tweak hyperparameters, and watch the math update in real time.</p>
+        </div>
+
+        <!-- Algorithm Tabs -->
+        <div class="lab-tabs" role="tablist" aria-label="Algorithm Labs">
+          <button class="lab-tab active" role="tab" aria-selected="true" data-tab="kmeans">
+            <span class="tab-dot dot-purple"></span>
+            K-Means Clustering
+          </button>
+          <button class="lab-tab" role="tab" aria-selected="false" data-tab="knn">
+            <span class="tab-dot dot-blue"></span>
+            K-NN Classification
+          </button>
+          <button class="lab-tab" role="tab" aria-selected="false" data-tab="linear">
+            <span class="tab-dot dot-amber"></span>
+            Linear Regression
+          </button>
+          <button class="lab-tab" role="tab" aria-selected="false" data-tab="logistic">
+            <span class="tab-dot dot-emerald"></span>
+            Logistic Regression
+          </button>
+        </div>
+
+        <!-- LAB 1: K-MEANS CLUSTERING -->
+        <div id="panel-kmeans" class="lab-panel active" role="tabpanel">
+          <div class="lab-layout">
+            <div class="lab-canvas-wrap">
+              <div class="canvas-toolbar">
+                <span class="canvas-hint">Click anywhere on the canvas to add data points</span>
+                <div class="toolbar-btns">
+                  <button id="km-preset-blobs" class="btn btn-sm">Blobs</button>
+                  <button id="km-preset-random" class="btn btn-sm">Random</button>
+                  <button id="km-clear" class="btn btn-sm btn-danger">Clear</button>
+                </div>
+              </div>
+              <canvas id="kmeans-canvas" width="680" height="440"></canvas>
+              <div class="metrics-bar">
+                <div class="metric"><span>Iteration:</span> <strong id="km-iter">0</strong></div>
+                <div class="metric"><span>Phase:</span> <strong id="km-phase">Ready</strong></div>
+                <div class="metric"><span>Inertia (WCSS):</span> <strong id="km-wcss">—</strong></div>
+                <div class="metric"><span>Points:</span> <strong id="km-count">0</strong></div>
+              </div>
+            </div>
+
+            <aside class="lab-sidebar">
+              <div class="theory-card">
+                <span class="paradigm-badge badge-purple">Unsupervised</span>
+                <h3>K-Means Clustering</h3>
+                <p>Partitions unlabeled points into <strong>K</strong> clusters by minimizing within-cluster variance (inertia).</p>
+                <ol class="algo-steps">
+                  <li><strong>Initialize:</strong> Place <em>K</em> centroids randomly (or via K-Means++).</li>
+                  <li><strong>Assign:</strong> Assign each point to its nearest centroid using Euclidean distance.</li>
+                  <li><strong>Update:</strong> Move each centroid to the mean position of its assigned points.</li>
+                  <li><strong>Repeat:</strong> Iterate Assign &amp; Update until centroids stop moving.</li>
+                </ol>
+              </div>
+
+              <div class="controls-card">
+                <div class="control-group">
+                  <label for="km-k">Clusters (K): <strong id="km-k-val">3</strong></label>
+                  <input type="range" id="km-k" min="2" max="6" value="3" />
+                </div>
+                <div class="btn-grid">
+                  <button id="km-init" class="btn btn-secondary">Init Centroids</button>
+                  <button id="km-step" class="btn btn-primary">Step</button>
+                  <button id="km-run" class="btn btn-accent">Auto Run</button>
+                  <button id="km-reset-centroids" class="btn btn-secondary">Reset Centroids</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- LAB 2: K-NN CLASSIFICATION -->
+        <div id="panel-knn" class="lab-panel" role="tabpanel" hidden>
+          <div class="lab-layout">
+            <div class="lab-canvas-wrap">
+              <div class="canvas-toolbar">
+                <span class="canvas-hint" id="knn-hint">Click to place a query point &amp; inspect its K nearest neighbors</span>
+                <div class="toolbar-btns">
+                  <button id="knn-preset-clusters" class="btn btn-sm">Clusters</button>
+                  <button id="knn-preset-moons" class="btn btn-sm">Overlap</button>
+                  <button id="knn-clear" class="btn btn-sm btn-danger">Clear</button>
+                </div>
+              </div>
+              <canvas id="knn-canvas" width="680" height="440"></canvas>
+              <div class="metrics-bar">
+                <div class="metric"><span>Predicted Class:</span> <strong id="knn-pred">—</strong></div>
+                <div class="metric"><span>Vote Breakdown:</span> <strong id="knn-votes">—</strong></div>
+                <div class="metric"><span>Training Points:</span> <strong id="knn-count">0</strong></div>
+              </div>
+            </div>
+
+            <aside class="lab-sidebar">
+              <div class="theory-card">
+                <span class="paradigm-badge badge-blue">Supervised · Classification</span>
+                <h3>K-Nearest Neighbors (K-NN)</h3>
+                <p>A non-parametric, lazy-learning algorithm: it stores training examples and classifies new points by majority vote of their <strong>K</strong> closest neighbors.</p>
+                <ol class="algo-steps">
+                  <li><strong>Compute Distance:</strong> Measure distance from the query point to all training points.</li>
+                  <li><strong>Select K Neighbors:</strong> Pick the <em>K</em> closest training points.</li>
+                  <li><strong>Majority Vote:</strong> Assign the most frequent class label among those <em>K</em> neighbors.</li>
+                </ol>
+              </div>
+
+              <div class="controls-card">
+                <div class="control-group">
+                  <label for="knn-k">Neighbors (K): <strong id="knn-k-val">5</strong></label>
+                  <input type="range" id="knn-k" min="1" max="15" step="2" value="5" />
+                </div>
+
+                <div class="control-group">
+                  <label>Click Mode</label>
+                  <div class="segmented" id="knn-mode-group">
+                    <button class="seg-btn active" data-mode="query">Query Point</button>
+                    <button class="seg-btn" data-mode="0">Add Class A</button>
+                    <button class="seg-btn" data-mode="1">Add Class B</button>
+                    <button class="seg-btn" data-mode="2">Add Class C</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="knn-metric">Distance Metric</label>
+                  <select id="knn-metric">
+                    <option value="euclidean">Euclidean (L2)</option>
+                    <option value="manhattan">Manhattan (L1)</option>
+                  </select>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="knn-boundary" checked />
+                  <span>Show Decision Boundary Heatmap</span>
+                </label>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- LAB 3: LINEAR REGRESSION -->
+        <div id="panel-linear" class="lab-panel" role="tabpanel" hidden>
+          <div class="lab-layout">
+            <div class="lab-canvas-wrap">
+              <div class="canvas-toolbar">
+                <span class="canvas-hint">Click to add points (Right-click or Clear to reset)</span>
+                <div class="toolbar-btns">
+                  <button id="lr-preset-linear" class="btn btn-sm">Linear</button>
+                  <button id="lr-preset-noisy" class="btn btn-sm">Noisy</button>
+                  <button id="lr-preset-outlier" class="btn btn-sm">With Outlier</button>
+                  <button id="lr-clear" class="btn btn-sm btn-danger">Clear</button>
+                </div>
+              </div>
+              <canvas id="linear-canvas" width="680" height="440"></canvas>
+              <div class="metrics-bar">
+                <div class="metric"><span>Equation:</span> <strong id="lr-eq">y = 0.00x + 0.00</strong></div>
+                <div class="metric"><span>MSE:</span> <strong id="lr-mse">—</strong></div>
+                <div class="metric"><span>R² Score:</span> <strong id="lr-r2">—</strong></div>
+                <div class="metric"><span>Epoch:</span> <strong id="lr-epoch">0</strong></div>
+              </div>
+            </div>
+
+            <aside class="lab-sidebar">
+              <div class="theory-card">
+                <span class="paradigm-badge badge-amber">Supervised · Regression</span>
+                <h3>Linear Regression</h3>
+                <p>Fits a straight line <code>ŷ = mx + b</code> that minimizes the Mean Squared Error (MSE) between predicted values and actual targets.</p>
+                <ol class="algo-steps">
+                  <li><strong>Hypothesis:</strong> Compute <code>ŷ = mx + b</code> for each input <code>x</code>.</li>
+                  <li><strong>Residuals &amp; Loss:</strong> Measure vertical errors <code>(y − ŷ)</code> and average their squares.</li>
+                  <li><strong>Optimize:</strong> Either solve directly via <em>Ordinary Least Squares</em> or iteratively descend the gradient.</li>
+                </ol>
+              </div>
+
+              <div class="controls-card">
+                <div class="control-group">
+                  <label>Solver</label>
+                  <div class="segmented" id="lr-solver-group">
+                    <button class="seg-btn active" data-solver="gd">Gradient Descent</button>
+                    <button class="seg-btn" data-solver="ols">Exact (OLS)</button>
+                  </div>
+                </div>
+
+                <div class="control-group" id="lr-gd-controls">
+                  <label for="lr-rate">Learning Rate (α): <strong id="lr-rate-val">0.05</strong></label>
+                  <input type="range" id="lr-rate" min="0.005" max="0.2" step="0.005" value="0.05" />
+                  <div class="btn-grid" style="margin-top: 0.75rem;">
+                    <button id="lr-step" class="btn btn-primary">Step GD</button>
+                    <button id="lr-run" class="btn btn-accent">Play / Pause</button>
+                    <button id="lr-reset-line" class="btn btn-secondary">Reset Line</button>
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="lr-residuals" checked />
+                  <span>Show Residual Error Lines</span>
+                </label>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- LAB 4: LOGISTIC REGRESSION -->
+        <div id="panel-logistic" class="lab-panel" role="tabpanel" hidden>
+          <div class="lab-layout">
+            <div class="lab-canvas-wrap">
+              <div class="canvas-toolbar">
+                <span class="canvas-hint">Click to add points for Class 0 (Cyan) or Class 1 (Rose)</span>
+                <div class="toolbar-btns">
+                  <button id="log-preset-sep" class="btn btn-sm">Separable</button>
+                  <button id="log-preset-overlap" class="btn btn-sm">Overlapping</button>
+                  <button id="log-clear" class="btn btn-sm btn-danger">Clear</button>
+                </div>
+              </div>
+              <canvas id="logistic-canvas" width="680" height="440"></canvas>
+              <div class="metrics-bar">
+                <div class="metric"><span>Log Loss:</span> <strong id="log-loss">—</strong></div>
+                <div class="metric"><span>Accuracy:</span> <strong id="log-acc">—</strong></div>
+                <div class="metric"><span>Epoch:</span> <strong id="log-epoch">0</strong></div>
+                <div class="metric"><span>Threshold:</span> <strong id="log-thresh-read">0.50</strong></div>
+              </div>
+            </div>
+
+            <aside class="lab-sidebar">
+              <div class="theory-card">
+                <span class="paradigm-badge badge-emerald">Supervised · Classification</span>
+                <h3>Logistic Regression</h3>
+                <p>Despite its name, Logistic Regression is a <strong>binary classifier</strong>. It passes a linear score <code>z = w₁x₁ + w₂x₂ + b</code> through the <strong>Sigmoid</strong> function to output probabilities between 0 and 1.</p>
+                <div class="sigmoid-mini">
+                  <canvas id="sigmoid-canvas" width="280" height="100" aria-label="Sigmoid activation curve"></canvas>
+                </div>
+              </div>
+
+              <div class="controls-card">
+                <div class="control-group">
+                  <label>Add Point Class</label>
+                  <div class="segmented" id="log-class-group">
+                    <button class="seg-btn active" data-cls="0">Class 0 (Cyan)</button>
+                    <button class="seg-btn" data-cls="1">Class 1 (Rose)</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="log-rate">Learning Rate (α): <strong id="log-rate-val">0.20</strong></label>
+                  <input type="range" id="log-rate" min="0.02" max="1.0" step="0.02" value="0.20" />
+                </div>
+
+                <div class="control-group">
+                  <label for="log-thresh">Decision Threshold: <strong id="log-thresh-val">0.50</strong></label>
+                  <input type="range" id="log-thresh" min="0.1" max="0.9" step="0.05" value="0.50" />
+                </div>
+
+                <div class="btn-grid">
+                  <button id="log-step" class="btn btn-primary">Step GD</button>
+                  <button id="log-run" class="btn btn-accent">Train / Pause</button>
+                  <button id="log-reset-weights" class="btn btn-secondary">Reset Weights</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix Section -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 / Reference</span>
+          <h2>Algorithm Comparison Matrix</h2>
+          <p>Side-by-side summary of when to use each algorithm, what it outputs, and its key trade-offs.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>ML Paradigm</th>
+                <th>Task</th>
+                <th>Output</th>
+                <th>Key Hyperparameter</th>
+                <th>Strengths &amp; Caveats</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>K-Means</strong></td>
+                <td><span class="pill pill-purple">Unsupervised</span></td>
+                <td>Clustering</td>
+                <td>Cluster ID &amp; Centroids</td>
+                <td><code>K</code> (number of clusters)</td>
+                <td>Fast &amp; simple; assumes spherical clusters and requires choosing <code>K</code> upfront.</td>
+              </tr>
+              <tr>
+                <td><strong>K-NN</strong></td>
+                <td><span class="pill pill-blue">Supervised</span></td>
+                <td>Classification / Regression</td>
+                <td>Discrete Class (majority vote)</td>
+                <td><code>K</code> &amp; distance metric</td>
+                <td>Zero training time, handles non-linear boundaries; slow prediction on huge datasets.</td>
+              </tr>
+              <tr>
+                <td><strong>Linear Regression</strong></td>
+                <td><span class="pill pill-amber">Supervised</span></td>
+                <td>Regression</td>
+                <td>Continuous value <code>ŷ</code></td>
+                <td>Learning rate <code>α</code> (if GD)</td>
+                <td>Highly interpretable; assumes linear relationship and is sensitive to outliers.</td>
+              </tr>
+              <tr>
+                <td><strong>Logistic Regression</strong></td>
+                <td><span class="pill pill-emerald">Supervised</span></td>
+                <td>Binary Classification</td>
+                <td>Probability <code>P(y=1) ∈ (0,1)</code></td>
+                <td>Threshold &amp; learning rate</td>
+                <td>Outputs calibrated probabilities; decision boundary is linear unless features are engineered.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>ML Studio</strong> — Interactive Machine Learning Capstone</p>
+      <p class="footer-note">Built with HTML5 Canvas, CSS3 &amp; Vanilla JavaScript. All simulations run locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/types-ml.js"></script>
+  <script src="js/kmeans.js"></script>
+  <script src="js/knn.js"></script>
+  <script src="js/linear-regression.js"></script>
+  <script src="js/logistic-regression.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
